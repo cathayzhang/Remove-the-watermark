@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频去水印下载工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 密码验证区域 -->
+        <div id="password-section" class="section">
+            <h2>请输入访问密码</h2>
+            <input type="password" id="password-input" placeholder="请输入密码">
+            <button onclick="checkPassword()">验证</button>
+        </div>
+
+        <!-- 主功能区域 -->
+        <div id="main-section" class="section" style="display: none;">
+            <h1>视频去水印下载工具</h1>
+            
+            <div class="input-group">
+                <textarea 
+                    id="link-input" 
+                    placeholder="请粘贴包含视频链接的文本（支持抖音、快手等平台）"
+                    rows="4"
+                ></textarea>
+                <button onclick="extractAndParse()">开始解析</button>
+            </div>
+
+            <!-- 结果显示区域 -->
+            <div id="result-section" style="display: none;">
+                <h3>解析结果</h3>
+                
+                <div class="result-item">
+                    <strong>标题：</strong>
+                    <span id="title"></span>
+                </div>
+
+                <div class="result-item">
+                    <strong>封面预览：</strong>
+                    <div id="cover-preview"></div>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="downloadVideo()">下载视频</button>
+                    <button onclick="downloadCover()">下载封面</button>
+                </div>
+            </div>
+
+            <div id="error-message" class="error" style="display: none;"></div>
+            <div id="loading" style="display: none;">解析中...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
